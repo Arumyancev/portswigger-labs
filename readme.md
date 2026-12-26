@@ -9,3 +9,4 @@
    - [Lab 2. CSRF where token validation depends on request method](./01-csrf.md#lab-2-csrf-where-token-validation-depends-on-request-method)
    - [Lab 3. CSRF where token validation depends on token being present](./01-csrf.md#lab-3-csrf-where-token-validation-depends-on-token-being-present)
    - [Lab 4. CSRF where token is not tied to user session](./01-csrf.md#lab-4-csrf-where-token-is-not-tied-to-user-session)
+   - [Lab 5. CSRF where token is tied to non-session cookie](./01-csrf.md#lab-5-csrf-where-token-is-tied-to-non-session-cookie)
