@@ -1,5 +1,19 @@
 # CSRF
 
+## Оглавление
+
+1. [CSRF vulnerability with no defenses](#lab-1-csrf-vulnerability-with-no-defenses)
+2. [CSRF where token validation depends on request method](#lab-2-csrf-where-token-validation-depends-on-request-method)
+3. [CSRF where token validation depends on token being present](#lab-3-csrf-where-token-validation-depends-on-token-being-present)
+4. [CSRF where token is not tied to user session](#lab-4-csrf-where-token-is-not-tied-to-user-session)
+5. [CSRF where token is tied to non-session cookie](#lab-5-csrf-where-token-is-tied-to-non-session-cookie)
+6. [CSRF where token is duplicated in cookie](#lab-6-csrf-where-token-is-duplicated-in-cookie)
+7. [SameSite Lax bypass via method override](#lab-7-samesite-lax-bypass-via-method-override)
+8. [SameSite Strict bypass via client-side redirect](#lab-8-samesite-strict-bypass-via-client-side-redirect)
+9. [SameSite Strict bypass via sibling domain](#lab-9-samesite-strict-bypass-via-sibling-domain)
+10. [CSRF where Referer validation depends on header being present](#lab-10-csrf-where-referer-validation-depends-on-header-being-present)
+11. [CSRF with broken Referer validation](#lab-11-csrf-with-broken-referer-validation)
+
 ## Lab 1: CSRF vulnerability with no defenses 
 https://portswigger.net/web-security/csrf/lab-no-defenses
 
