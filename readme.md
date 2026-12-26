@@ -6,3 +6,4 @@
 
 1. [CSRF — подделка межсайтовых запросов](./01-csrf.md)
    - [Lab 1. CSRF vulnerability with no defenses](./01-csrf.md#lab-1-csrf-vulnerability-with-no-defenses)
+   - [Lab 2. CSRF where token validation depends on request method](./01-csrf.md#lab-2-csrf-where-token-validation-depends-on-request-method)
