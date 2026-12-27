@@ -10,9 +10,6 @@
 6. [CSRF where token is duplicated in cookie](#lab-6-csrf-where-token-is-duplicated-in-cookie)
 7. [SameSite Lax bypass via method override](#lab-7-samesite-lax-bypass-via-method-override)
 8. [SameSite Strict bypass via client-side redirect](#lab-8-samesite-strict-bypass-via-client-side-redirect)
-9. [SameSite Strict bypass via sibling domain](#lab-9-samesite-strict-bypass-via-sibling-domain)
-10. [CSRF where Referer validation depends on header being present](#lab-10-csrf-where-referer-validation-depends-on-header-being-present)
-11. [CSRF with broken Referer validation](#lab-11-csrf-with-broken-referer-validation)
 
 ## Lab 1: CSRF vulnerability with no defenses 
 https://portswigger.net/web-security/csrf/lab-no-defenses
@@ -279,6 +276,26 @@ https://portswigger.net/web-security/csrf/bypassing-samesite-restrictions/lab-sa
 Во второй задаче обработчик напрямую принимал `GET`. Здесь обычный `GET` отклоняется, но сервер может изменить метод до выбора обработчика. Поэтому важно различать метод, который отправил браузер, и метод, который получила бизнес-логика.
 
 ## Lab 8: SameSite Strict bypass via client-side redirect
-## Lab 9: SameSite Strict bypass via sibling domain
-## Lab 10: CSRF where Referer validation depends on header being present
-## Lab 11: CSRF with broken Referer validation
+https://portswigger.net/web-security/csrf/bypassing-samesite-restrictions/lab-samesite-strict-bypass-via-client-side-redirect
+
+### 1. Что это за проблема
+Приложение позволяет изменить email без согласия пользователя, хотя сессионная cookie защищена атрибутом `SameSite=Strict`. Браузер применяет это ограничение к каждому переходу отдельно. Второй переход запускает JavaScript уже загруженной страницы самого приложения.
+
+### 2. Root Cause (Почему приложение это допустило)
+На странице подтверждения публикации комментария JavaScript формирует адрес перенаправления из параметра `postId`. Приложение ожидает идентификатор записи, но недостаточно строго проверяет его значение. В результате пользовательский ввод может изменить путь перехода.
+
+Обработчик смены email принимает `GET` без CSRF-токена. Поэтому обычный переход по адресу может изменить данные аккаунта. Скрипту не требуется читать cookie — браузер сам прикладывает её к запросу.
+
+### 3. Impact (Что получает атакующий и что это значит для бизнеса)
+Атакующий может заменить email пользователя на свой и получать личные уведомления. Если для сброса пароля достаточно доступа к новому почтовому ящику, возможен захват аккаунта.
+
+### 4. Как обнаружил
+В разборе PortSwigger ключевым наблюдением стало то, что после клиентского перенаправления страница аккаунта открылась в авторизованной сессии. Первый запрос пришёл с другого сайта без сессионной cookie. Следующий переход инициировала уже страница приложения, поэтому браузер отправил cookie. Правило `Strict` сработало в обоих случаях.
+
+### 5. Remediation (Меры по устранению уязвимости)
+- На `/my-account/change-email` разрешать смену email только через `POST` после проверки CSRF-токена текущей сессии. Запросы `GET` не должны изменять данные.
+- На странице подтверждения принимать только идентификатор записи ожидаемого формата. Формировать адрес по фиксированному маршруту к записи. При некорректном идентификаторе отменять переход.
+- Добавить регрессионные тесты. Проверить, что некорректный `postId` не меняет маршрут, а переход по ссылке не меняет email даже при активной сессии.
+
+### 6. Takeaways (Выводы)
+В седьмой задаче браузер отправлял cookie уже при первом переходе с другого сайта. Здесь cookie появляется только во втором запросе. Чтобы объяснить разницу, важно установить, какая страница инициировала каждый переход.
