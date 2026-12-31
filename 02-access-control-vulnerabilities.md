@@ -6,13 +6,13 @@
 2. [Unprotected admin functionality with unpredictable URL](#lab-2-unprotected-admin-functionality-with-unpredictable-url)
 3. [User role controlled by request parameter](#lab-3-user-role-controlled-by-request-parameter)
 4. [User role can be modified in user profile](#lab-4-user-role-can-be-modified-in-user-profile)
-5. [URL-based access control can be circumvented](#lab-5-url-based-access-control-can-be-circumvented)
-6. [Method-based access control can be circumvented](#lab-6-method-based-access-control-can-be-circumvented)
-7. [User ID controlled by request parameter](#lab-7-user-id-controlled-by-request-parameter)
-8. [User ID controlled by request parameter, with unpredictable user IDs](#lab-8-user-id-controlled-by-request-parameter-with-unpredictable-user-ids)
-9. [User ID controlled by request parameter with data leakage in redirect](#lab-9-user-id-controlled-by-request-parameter-with-data-leakage-in-redirect)
-10. [User ID controlled by request parameter with password disclosure](#lab-10-user-id-controlled-by-request-parameter-with-password-disclosure)
-11. [Insecure direct object references](#lab-11-insecure-direct-object-references)
+5. [User ID controlled by request parameter](#lab-5-user-id-controlled-by-request-parameter)
+6. [User ID controlled by request parameter, with unpredictable user IDs](#lab-6-user-id-controlled-by-request-parameter-with-unpredictable-user-ids)
+7. [User ID controlled by request parameter with data leakage in redirect](#lab-7-user-id-controlled-by-request-parameter-with-data-leakage-in-redirect)
+8. [User ID controlled by request parameter with password disclosure](#lab-8-user-id-controlled-by-request-parameter-with-password-disclosure)
+9. [Insecure direct object references](#lab-9-insecure-direct-object-references)
+10. [URL-based access control can be circumvented](#lab-10-url-based-access-control-can-be-circumvented)
+11. [Method-based access control can be circumvented](#lab-11-method-based-access-control-can-be-circumvented)
 12. [Multi-step process with no access control on one step](#lab-12-multi-step-process-with-no-access-control-on-one-step)
 13. [Referer-based access control](#lab-13-referer-based-access-control)
 
@@ -108,19 +108,82 @@ https://portswigger.net/web-security/access-control/lab-user-role-can-be-modifie
 ### 6. Takeaways (Выводы)
 Право редактировать свой профиль не распространяется автоматически на все его поля. Само по себе наличие `roleid` в ответе не доказывает уязвимость. В этой лабораторной сервер разрешил пользователю изменить собственную роль и предоставил соответствующие полномочия.
 
-## Lab 5: URL-based access control can be circumvented
+## Lab 5: User ID controlled by request parameter
+https://portswigger.net/web-security/access-control/lab-user-id-controlled-by-request-parameter
 
-## Lab 6: Method-based access control can be circumvented
+### 1. Что это за проблема
+Обычный пользователь может просматривать закрытые данные другого пользователя с такими же правами. Это нарушение горизонтального контроля доступа.
 
-## Lab 7: User ID controlled by request parameter
+### 2. Root Cause (Почему приложение это допустило)
+Сервер использует параметр `id` для выбора профиля, но не проверяет, разрешено ли текущему пользователю читать данные этой учётной записи. Вход в систему подтверждает личность пользователя, но не даёт ему права просматривать чужие профили.
 
-## Lab 8: User ID controlled by request parameter, with unpredictable user IDs
+### 3. Impact (Что получает атакующий и что это значит для бизнеса)
+В лабораторной приложение раскрыло API-ключ пользователя `carlos`. В реальном сервисе последствия зависели бы от разрешений ключа. Например, под угрозой могли оказаться закрытые данные, доступные через API.
 
-## Lab 9: User ID controlled by request parameter with data leakage in redirect
+### 4. Как обнаружил
+При просмотре своей учётной записи я заметил, что параметр `id` в адресе страницы содержит моё имя пользователя. В Burp Repeater я увидел, что в рамках моей сессии сервер вернул закрытые данные чужой учётной записи.
 
-## Lab 10: User ID controlled by request parameter with password disclosure
+### 5. Remediation (Меры по устранению уязвимости)
+- Для страницы «Мой профиль» определять владельца по проверенной серверной сессии.
+- Если для просмотра профиля нужен идентификатор, проверять право текущего пользователя на чтение выбранной записи до формирования ответа.
+- Добавить тест с двумя обычными пользователями. Каждый должен видеть свой профиль. При обращении к чужому профилю сервер должен отказать в доступе и не возвращать закрытые данные в теле ответа.
 
-## Lab 11: Insecure direct object references
+### 6. Takeaways (Выводы)
+В предыдущих лабораторных пользователь получал административные полномочия. Здесь его роль осталась прежней. Проверки роли недостаточно, когда доступ зависит ещё и от того, кому принадлежит запись.
+
+## Lab 6: User ID controlled by request parameter, with unpredictable user IDs
+https://portswigger.net/web-security/access-control/lab-user-id-controlled-by-request-parameter-with-unpredictable-user-ids
+
+### 1. Что это за проблема
+Пользователь может просматривать закрытые данные чужого аккаунта, хотя приложение использует непредсказуемые идентификаторы пользователей. Это нарушение горизонтального контроля доступа.
+
+### 2. Root Cause (Почему приложение это допустило)
+Сервер выбирает профиль по параметру `id`, но не проверяет, имеет ли текущий пользователь право читать закрытые данные этого профиля. Тот же идентификатор используется в публичной части блога, где он доступен читателям.
+
+### 3. Impact (Что получает атакующий и что это значит для бизнеса)
+Приложение раскрыло API-ключ пользователя `carlos`. В реальном сервисе это могло бы привести к утечке данных или нежелательным изменениям от имени владельца ключа. Последствия зависят от разрешений ключа.
+
+### 4. Как обнаружил
+В блоге я заметил, что публичная ссылка на автора `carlos` содержит его идентификатор. При проверке под своей учётной записью я убедился, что сервер вернул мне закрытые данные этого автора, включая API-ключ.
+
+### 5. Remediation (Меры по устранению уязвимости)
+- Для страницы «Мой профиль» определять пользователя по проверенной серверной сессии.
+- Разделить данные публичного профиля автора и личного кабинета. В публичном ответе возвращать только поля, предназначенные для читателей блога.
+- Добавить регрессионный тест с двумя пользователями. Читатель должен видеть публикации автора, а при запросе его закрытого профиля получать отказ без конфиденциальных данных в теле ответа.
+
+### 6. Takeaways (Выводы)
+В Lab 5 идентификатором служило имя пользователя, а в Lab 6 — значение, которое сложно угадать. В обоих случаях сервер должен проверять право доступа к конкретной записи, даже если её идентификатор уже известен пользователю.
+
+## Lab 7: User ID controlled by request parameter with data leakage in redirect
+https://portswigger.net/web-security/access-control/lab-user-id-controlled-by-request-parameter-with-data-leakage-in-redirect
+
+### 1. Что это за проблема
+При попытке открыть чужой профиль приложение перенаправляет пользователя на главную страницу. При этом в теле самого ответа с перенаправлением сервер передаёт закрытые данные владельца профиля. Это нарушение горизонтального контроля доступа.
+
+### 2. Root Cause (Почему приложение это допустило)
+Сервер определяет, что доступ к профилю запрещён, но всё равно включает данные профиля в ответ. Заголовок `Location` указывает браузеру, куда перейти дальше. К этому моменту браузер уже получил ответ с конфиденциальными данными.
+
+### 3. Impact (Что получает атакующий и что это значит для бизнеса)
+Приложение раскрыло API-ключ пользователя `carlos`. В реальном сервисе это могло бы привести к раскрытию или изменению данных в пределах полномочий ключа.
+
+### 4. Как обнаружил
+В браузере я видел только главную страницу. В Burp Repeater я заметил, что ответ с перенаправлением содержал в теле API-ключ пользователя `carlos`, хотя я работал под своей учётной записью.
+
+### 5. Remediation (Меры по устранению уязвимости)
+- Проверять право доступа к выбранному профилю до формирования страницы с личными данными.
+- При отказе сразу завершать обработку запроса. Если интерфейсу нужно перенаправление, возвращать его с пустым телом или нейтральным сообщением.
+- Добавить регрессионный тест с двумя пользователями. Отключить автоматический переход в тестовом HTTP-клиенте и убедиться, что первый ответ содержит ожидаемый адрес перенаправления и не содержит закрытых данных другого пользователя.
+
+### 6. Takeaways (Выводы)
+В Lab 6 сервер открывал чужой профиль, а здесь браузер показывал главную страницу. В обоих случаях клиент получил чужие данные. При проверке контроля доступа важно учитывать содержимое каждого ответа, включая промежуточные перенаправления.
+
+## Lab 8: User ID controlled by request parameter with password disclosure
+
+## Lab 9: Insecure direct object references
+
+## Lab 10: URL-based access control can be circumvented
+
+## Lab 11: Method-based access control can be circumvented
 
 ## Lab 12: Multi-step process with no access control on one step
 
