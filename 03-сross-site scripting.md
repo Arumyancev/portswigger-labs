@@ -3,35 +3,35 @@
 ## Оглавление
 
 1. [Reflected XSS into HTML context with nothing encoded](#lab-1-reflected-xss-into-html-context-with-nothing-encoded)
-2. [Stored XSS in HTML](#lab-2-stored-xss-in-html)
-3. [DOM XSS in document.write](#lab-3-dom-xss-in-documentwrite)
-4. [DOM XSS in innerHTML](#lab-4-dom-xss-in-innerhtml)
-5. [DOM XSS in jQuery href handling](#lab-5-dom-xss-in-jquery-href-handling)
-6. [DOM XSS in jQuery selector handling](#lab-6-dom-xss-in-jquery-selector-handling)
-7. [Reflected XSS in an HTML attribute](#lab-7-reflected-xss-in-an-html-attribute)
-8. [Stored XSS in a link attribute](#lab-8-stored-xss-in-a-link-attribute)
-9. [Reflected XSS in a JavaScript string](#lab-9-reflected-xss-in-a-javascript-string)
-10. [DOM XSS in a select element](#lab-10-dom-xss-in-a-select-element)
-11. [DOM XSS in AngularJS expressions](#lab-11-dom-xss-in-angularjs-expressions)
+2. [Stored XSS into HTML context with nothing encoded](#lab-2-stored-xss-into-html-context-with-nothing-encoded)
+3. [DOM XSS in document.write sink using source location.search](#lab-3-dom-xss-in-documentwrite-sink-using-source-locationsearch)
+4. [DOM XSS in innerHTML sink using source location.search](#lab-4-dom-xss-in-innerhtml-sink-using-source-locationsearch)
+5. [DOM XSS in jQuery anchor href attribute sink using location.search source](#lab-5-dom-xss-in-jquery-anchor-href-attribute-sink-using-locationsearch-source)
+6. [DOM XSS in jQuery selector sink using a hashchange event](#lab-6-dom-xss-in-jquery-selector-sink-using-a-hashchange-event)
+7. [Reflected XSS into attribute with angle brackets HTML-encoded](#lab-7-reflected-xss-into-attribute-with-angle-brackets-html-encoded)
+8. [Stored XSS into anchor href attribute with double quotes HTML-encoded](#lab-8-stored-xss-into-anchor-href-attribute-with-double-quotes-html-encoded)
+9. [Reflected XSS into a JavaScript string with angle brackets HTML encoded](#lab-9-reflected-xss-into-a-javascript-string-with-angle-brackets-html-encoded)
+10. [DOM XSS in document.write sink using source location.search inside a select element](#lab-10-dom-xss-in-documentwrite-sink-using-source-locationsearch-inside-a-select-element)
+11. [DOM XSS in AngularJS expression with angle brackets and double quotes HTML-encoded](#lab-11-dom-xss-in-angularjs-expression-with-angle-brackets-and-double-quotes-html-encoded)
 12. [Reflected DOM XSS](#lab-12-reflected-dom-xss)
 13. [Stored DOM XSS](#lab-13-stored-dom-xss)
-14. [Reflected XSS with restricted tags and attributes](#lab-14-reflected-xss-with-restricted-tags-and-attributes)
-15. [Reflected XSS with custom elements](#lab-15-reflected-xss-with-custom-elements)
-16. [Reflected XSS in SVG](#lab-16-reflected-xss-in-svg)
-17. [Reflected XSS in a canonical link](#lab-17-reflected-xss-in-a-canonical-link)
-18. [Reflected XSS in JavaScript with escaped quotes](#lab-18-reflected-xss-in-javascript-with-escaped-quotes)
-19. [Reflected XSS in JavaScript with HTML encoding](#lab-19-reflected-xss-in-javascript-with-html-encoding)
-20. [Stored XSS in an onclick handler](#lab-20-stored-xss-in-an-onclick-handler)
-21. [Reflected XSS in a template literal](#lab-21-reflected-xss-in-a-template-literal)
-22. [Reflected XSS with AngularJS sandbox restrictions](#lab-22-reflected-xss-with-angularjs-sandbox-restrictions)
-23. [Reflected XSS with AngularJS and CSP](#lab-23-reflected-xss-with-angularjs-and-csp)
-24. [Reflected XSS with restricted event handlers](#lab-24-reflected-xss-with-restricted-event-handlers)
-25. [Reflected XSS in a JavaScript URL](#lab-25-reflected-xss-in-a-javascript-url)
-26. [XSS and cookie confidentiality](#lab-26-xss-and-cookie-confidentiality)
-27. [XSS and password confidentiality](#lab-27-xss-and-password-confidentiality)
-28. [XSS and CSRF protection](#lab-28-xss-and-csrf-protection)
-29. [Reflected XSS with CSP and dangling markup](#lab-29-reflected-xss-with-csp-and-dangling-markup)
-30. [Reflected XSS and CSP policy configuration](#lab-30-reflected-xss-and-csp-policy-configuration)
+14. [Reflected XSS into HTML context with most tags and attributes blocked](#lab-14-reflected-xss-into-html-context-with-most-tags-and-attributes-blocked)
+15. [Reflected XSS into HTML context with all tags blocked except custom ones](#lab-15-reflected-xss-into-html-context-with-all-tags-blocked-except-custom-ones)
+16. [Reflected XSS with some SVG markup allowed](#lab-16-reflected-xss-with-some-svg-markup-allowed)
+17. [Reflected XSS in canonical link tag](#lab-17-reflected-xss-in-canonical-link-tag)
+18. [Reflected XSS into a JavaScript string with single quote and backslash escaped](#lab-18-reflected-xss-into-a-javascript-string-with-single-quote-and-backslash-escaped)
+19. [Reflected XSS into a JavaScript string with angle brackets and double quotes HTML-encoded and single quotes escaped](#lab-19-reflected-xss-into-a-javascript-string-with-angle-brackets-and-double-quotes-html-encoded-and-single-quotes-escaped)
+20. [Stored XSS into onclick event with angle brackets and double quotes HTML-encoded and single quotes and backslash escaped](#lab-20-stored-xss-into-onclick-event-with-angle-brackets-and-double-quotes-html-encoded-and-single-quotes-and-backslash-escaped)
+21. [Reflected XSS into a template literal with angle brackets, single, double quotes, backslash and backticks Unicode-escaped](#lab-21-reflected-xss-into-a-template-literal-with-angle-brackets-single-double-quotes-backslash-and-backticks-unicode-escaped)
+22. [Exploiting cross-site scripting to steal cookies](#lab-22-exploiting-cross-site-scripting-to-steal-cookies)
+23. [Exploiting cross-site scripting to capture passwords](#lab-23-exploiting-cross-site-scripting-to-capture-passwords)
+24. [Exploiting XSS to bypass CSRF defenses](#lab-24-exploiting-xss-to-bypass-csrf-defenses)
+25. [Reflected XSS with AngularJS sandbox escape without strings](#lab-25-reflected-xss-with-angularjs-sandbox-escape-without-strings)
+26. [Reflected XSS with AngularJS sandbox escape and CSP](#lab-26-reflected-xss-with-angularjs-sandbox-escape-and-csp)
+27. [Reflected XSS with event handlers and href attributes blocked](#lab-27-reflected-xss-with-event-handlers-and-href-attributes-blocked)
+28. [Reflected XSS in a JavaScript URL with some characters blocked](#lab-28-reflected-xss-in-a-javascript-url-with-some-characters-blocked)
+29. [Reflected XSS protected by very strict CSP, with dangling markup attack](#lab-29-reflected-xss-protected-by-very-strict-csp-with-dangling-markup-attack)
+30. [Reflected XSS protected by CSP, with CSP bypass](#lab-30-reflected-xss-protected-by-csp-with-csp-bypass)
 
 ## Lab 1: Reflected XSS into HTML context with nothing encoded
 https://portswigger.net/web-security/cross-site-scripting/reflected/lab-html-context-nothing-encoded
@@ -55,7 +55,7 @@ https://portswigger.net/web-security/cross-site-scripting/reflected/lab-html-con
 ### 6. Takeaways (Выводы)
 Для каждого поля ввода нужно проверять, правильно ли приложение экранирует пользовательские данные во всех местах, где их выводит. Например, на странице результатов поиска браузер должен отображать введённые HTML-теги как обычный текст.
 
-## Lab 2: Stored XSS in HTML
+## Lab 2: Stored XSS into HTML context with nothing encoded
 https://portswigger.net/web-security/cross-site-scripting/stored/lab-html-context-nothing-encoded
 
 ### 1. Что это за проблема
@@ -78,7 +78,7 @@ https://portswigger.net/web-security/cross-site-scripting/stored/lab-html-contex
 ### 6. Takeaways (Выводы)
 В первой лабораторной ввод возвращался в ответе на тот же запрос. Здесь комментарий попадает и в ответы на последующие запросы других пользователей. Поэтому для каждого поля ввода важно учитывать все страницы, на которых приложение позже показывает сохранённые данные.
 
-## Lab 3: DOM XSS in document.write
+## Lab 3: DOM XSS in document.write sink using source location.search
 https://portswigger.net/web-security/cross-site-scripting/dom-based/lab-document-write-sink
 
 ### 1. Что это за проблема
@@ -101,7 +101,7 @@ https://portswigger.net/web-security/cross-site-scripting/dom-based/lab-document
 ### 6. Takeaways (Выводы)
 В первых двух лабораторных HTML формировал сервер. Здесь элемент создаёт JavaScript в браузере. Появление поисковой строки в DOM показывает, куда попали данные, но само по себе не подтверждает выполнение кода.
 
-## Lab 4: DOM XSS in innerHTML
+## Lab 4: DOM XSS in innerHTML sink using source location.search
 https://portswigger.net/web-security/cross-site-scripting/dom-based/lab-innerhtml-sink
 
 ### 1. Что это за проблема
@@ -123,7 +123,7 @@ https://portswigger.net/web-security/cross-site-scripting/dom-based/lab-innerhtm
 ### 6. Takeaways (Выводы)
 В третьей лабораторной разметку создавал метод `document.write()`, а здесь её создаёт присваивание значения свойству `innerHTML`. В обоих случаях важно учитывать, как браузер обработает строку. Для вывода пользовательского текста внутри обычного элемента подходит `textContent`.
 
-## Lab 5: DOM XSS in jQuery href handling
+## Lab 5: DOM XSS in jQuery anchor href attribute sink using location.search source
 
 ### 1. Что это за проблема
 
@@ -137,7 +137,7 @@ https://portswigger.net/web-security/cross-site-scripting/dom-based/lab-innerhtm
 
 ### 6. Takeaways (Выводы)
 
-## Lab 6: DOM XSS in jQuery selector handling
+## Lab 6: DOM XSS in jQuery selector sink using a hashchange event
 https://portswigger.net/web-security/cross-site-scripting/dom-based/lab-jquery-selector-hash-change-event
 
 ### 1. Что это за проблема
@@ -159,7 +159,7 @@ https://portswigger.net/web-security/cross-site-scripting/dom-based/lab-jquery-s
 ### 6. Takeaways (Выводы)
 В четвёртой лабораторной браузер разбирал строку как HTML при присваивании в `innerHTML`. Здесь ту же работу могла выполнить библиотека при поиске элемента. Чтобы текст заголовка оставался обычным текстом, его стоит сравнивать с содержимым уже найденных элементов.
 
-## Lab 7: Reflected XSS in an HTML attribute
+## Lab 7: Reflected XSS into attribute with angle brackets HTML-encoded
 https://portswigger.net/web-security/cross-site-scripting/contexts/lab-attribute-angle-brackets-html-encoded
 
 ### 1. Что это за проблема
@@ -181,7 +181,7 @@ https://portswigger.net/web-security/cross-site-scripting/contexts/lab-attribute
 ### 6. Takeaways (Выводы)
 В первой лабораторной поисковая строка попадала в текст страницы, а здесь — в значение атрибута. При выборе экранирования важно учитывать, какие символы определяют границы данных в конкретном месте HTML.
 
-## Lab 8: Stored XSS in a link attribute
+## Lab 8: Stored XSS into anchor href attribute with double quotes HTML-encoded
 https://portswigger.net/web-security/cross-site-scripting/contexts/lab-href-attribute-double-quotes-html-encoded
 
 ### 1. Что это за проблема
@@ -204,7 +204,7 @@ https://portswigger.net/web-security/cross-site-scripting/contexts/lab-href-attr
 ### 6. Takeaways (Выводы)
 В седьмой лабораторной важно было сохранить границы значения атрибута. Для `href` нужна ещё одна проверка — разрешено ли использовать сам адрес как ссылку. HTML-экранирование и проверка URL решают разные задачи.
 
-## Lab 9: Reflected XSS in a JavaScript string
+## Lab 9: Reflected XSS into a JavaScript string with angle brackets HTML encoded
 https://portswigger.net/web-security/cross-site-scripting/contexts/lab-javascript-string-angle-brackets-html-encoded
 
 ### 1. Что это за проблема
@@ -227,47 +227,74 @@ https://portswigger.net/web-security/cross-site-scripting/contexts/lab-javascrip
 ### 6. Takeaways (Выводы)
 В седьмой лабораторной поисковый запрос попадал в HTML-атрибут, здесь — в строку JavaScript. При выборе защиты важно понимать, какой язык обрабатывает ввод в месте подстановки. Для JavaScript проще передавать данные отдельно от кода.
 
-## Lab 10: DOM XSS in a select element
+## Lab 10: DOM XSS in document.write sink using source location.search inside a select element
+https://portswigger.net/web-security/cross-site-scripting/dom-based/lab-document-write-sink-inside-select-element
 
 ### 1. Что это за проблема
+На странице товара покупатель выбирает магазин, чтобы проверить наличие товара. При формировании выпадающего списка скрипт использует данные из URL. Браузер может интерпретировать их как HTML-разметку и выполнить посторонний JavaScript в контексте сайта. Это DOM XSS.
 
 ### 2. Root Cause (Почему приложение это допустило)
+Скрипт читает параметр `storeId` из `location.search` и подставляет его значение в HTML-код нового элемента `option`. Затем он передаёт строку в `document.write()`. Браузер разбирает всю строку как HTML, поэтому значение идентификатора может изменить структуру документа.
 
 ### 3. Impact (Что получает атакующий и что это значит для бизнеса)
+Посторонний скрипт может изменить сведения о наличии товара на странице покупателя. Например, покупатель может увидеть неверные данные об остатках и зря приехать в магазин.
 
 ### 4. Как обнаружил
+На странице товара я заметил, что случайная строка из букв и цифр, переданная в `storeId`, появилась среди магазинов в выпадающем списке. В инструментах разработчика я увидел эту строку в элементе `option` внутри `select`.
 
 ### 5. Remediation (Меры по устранению уязвимости)
+- Формировать список из каталога магазинов приложения. Использовать `storeId` только для выбора существующего пункта. Если идентификатор неизвестен, оставлять выбор по умолчанию.
+- Для создания пунктов заменить `document.write()` на `new Option(store.name, store.id)` и добавлять их через `select.add()`.
+- Добавить регрессионный тест. Известный идентификатор должен выбирать соответствующий магазин, а неизвестный — оставлять список и выбор по умолчанию без изменений.
 
 ### 6. Takeaways (Выводы)
+В Lab 3 скрипт использовал `document.write()` для создания изображения, а здесь — для создания пункта списка. В этой задаче параметр из URL нужен только для выбора магазина. Если выбирать среди готовых пунктов, данные из URL вообще не придётся вставлять в HTML.
 
-## Lab 11: DOM XSS in AngularJS expressions
+## Lab 11: DOM XSS in AngularJS expression with angle brackets and double quotes HTML-encoded
+https://portswigger.net/web-security/cross-site-scripting/dom-based/lab-angularjs-expression
 
 ### 1. Что это за проблема
+На странице результатов поиска AngularJS может принять часть поискового запроса за выражение шаблона. При обработке такого выражения в браузере посетителя может выполниться посторонний JavaScript. Это DOM XSS через внедрение выражений в клиентский шаблон.
 
 ### 2. Root Cause (Почему приложение это допустило)
+Сервер экранирует угловые скобки и двойные кавычки, затем вставляет запрос в область страницы, которую AngularJS обрабатывает как шаблон. После разбора HTML браузером AngularJS применяет собственные правила обработки выражений. HTML-экранирование не мешает фреймворку распознать в пользовательском тексте синтаксис шаблона.
 
 ### 3. Impact (Что получает атакующий и что это значит для бизнеса)
+Посторонний скрипт может изменить результаты поиска или прочитать данные, доступные на странице. Если результаты содержат личные сведения пользователя, это может привести к их раскрытию.
 
 ### 4. Как обнаружил
+Я ввёл в поле поиска случайную строку из букв и цифр. В исходном коде страницы результатов я увидел эту строку внутри элемента с директивой `ng-app`. Значит, поисковый запрос попал в область страницы, которую обрабатывает AngularJS.
 
 ### 5. Remediation (Меры по устранению уязвимости)
+- Оставить шаблон статическим. Передавать поисковый запрос как значение модели и выводить его через `ng-bind`, не компилируя полученный текст повторно.
+- Если блоку с поисковым запросом не нужны привязки AngularJS, исключить его из обработки шаблона с помощью `ng-non-bindable` и сохранить HTML-экранирование на сервере.
+- Добавить регрессионный тест со строкой `{{2 + 2}}`. После инициализации AngularJS на странице должна остаться исходная строка со скобками, без подстановки результата вычисления.
 
 ### 6. Takeaways (Выводы)
+В Lab 10 введённую строку разбирал HTML-парсер браузера. Здесь после него текст обрабатывает ещё и AngularJS. При выводе пользовательских данных важно учитывать оба этапа и передавать данные отдельно от шаблона.
 
 ## Lab 12: Reflected DOM XSS
+https://portswigger.net/web-security/cross-site-scripting/dom-based/lab-dom-xss-reflected
 
 ### 1. Что это за проблема
+Сервер возвращает поисковый запрос в JSON-ответе, а скрипт страницы обрабатывает ответ как JavaScript. В результате часть пользовательского ввода может выполниться в браузере посетителя. Это отражённый DOM XSS.
 
 ### 2. Root Cause (Почему приложение это допустило)
+При формировании JSON сервер экранирует двойные кавычки, но пропускает обратные косые черты. Из-за этого он может исказить границы строкового значения. Вдобавок скрипт `searchResults.js` передаёт текст ответа в `eval()`. Эта функция выполняет JavaScript, поэтому ошибка в формировании данных может привести к выполнению постороннего кода.
 
 ### 3. Impact (Что получает атакующий и что это значит для бизнеса)
+Посторонний скрипт может изменить результаты поиска в браузере посетителя. Например, подмена ссылок в выдаче может привести клиентов на сторонний сайт, хотя они начали поиск на доверенном ресурсе.
 
 ### 4. Как обнаружил
+В Burp Proxy я увидел, что сервер вернул мою тестовую строку в JSON-ответе на запрос к `search-results`. В файле `searchResults.js` я заметил, что для обработки этого ответа используется `eval()`. При сравнении ответов я также заметил разницу в экранировании двойных кавычек и обратных косых черт.
 
 ### 5. Remediation (Меры по устранению уязвимости)
+- На сервере формировать ответ стандартным JSON-сериализатором, который корректно обрабатывает кавычки, обратные косые черты и управляющие символы.
+- В `searchResults.js` заменить `eval()` на `JSON.parse()`. Если ответ не соответствует формату JSON, прекратить обработку и показать сообщение об ошибке.
+- Добавить регрессионный тест для поискового запроса с кавычками и обратными косыми чертами. После сериализации на сервере и разбора в браузере значение должно в точности совпадать с исходным запросом.
 
 ### 6. Takeaways (Выводы)
+Слово «отражённый» описывает путь данных — сервер возвращает введённую строку в ответе на тот же запрос. DOM XSS указывает на роль клиентского кода. В этой лабораторной опасность возникает при обработке ответа в браузере ещё до вывода результатов на страницу.
 
 ## Lab 13: Stored DOM XSS
 
@@ -283,7 +310,7 @@ https://portswigger.net/web-security/cross-site-scripting/contexts/lab-javascrip
 
 ### 6. Takeaways (Выводы)
 
-## Lab 14: Reflected XSS with restricted tags and attributes
+## Lab 14: Reflected XSS into HTML context with most tags and attributes blocked
 
 ### 1. Что это за проблема
 
@@ -297,7 +324,7 @@ https://portswigger.net/web-security/cross-site-scripting/contexts/lab-javascrip
 
 ### 6. Takeaways (Выводы)
 
-## Lab 15: Reflected XSS with custom elements
+## Lab 15: Reflected XSS into HTML context with all tags blocked except custom ones
 
 ### 1. Что это за проблема
 
@@ -311,7 +338,7 @@ https://portswigger.net/web-security/cross-site-scripting/contexts/lab-javascrip
 
 ### 6. Takeaways (Выводы)
 
-## Lab 16: Reflected XSS in SVG
+## Lab 16: Reflected XSS with some SVG markup allowed
 
 ### 1. Что это за проблема
 
@@ -325,7 +352,7 @@ https://portswigger.net/web-security/cross-site-scripting/contexts/lab-javascrip
 
 ### 6. Takeaways (Выводы)
 
-## Lab 17: Reflected XSS in a canonical link
+## Lab 17: Reflected XSS in canonical link tag
 
 ### 1. Что это за проблема
 
@@ -339,7 +366,7 @@ https://portswigger.net/web-security/cross-site-scripting/contexts/lab-javascrip
 
 ### 6. Takeaways (Выводы)
 
-## Lab 18: Reflected XSS in JavaScript with escaped quotes
+## Lab 18: Reflected XSS into a JavaScript string with single quote and backslash escaped
 
 ### 1. Что это за проблема
 
@@ -353,7 +380,7 @@ https://portswigger.net/web-security/cross-site-scripting/contexts/lab-javascrip
 
 ### 6. Takeaways (Выводы)
 
-## Lab 19: Reflected XSS in JavaScript with HTML encoding
+## Lab 19: Reflected XSS into a JavaScript string with angle brackets and double quotes HTML-encoded and single quotes escaped
 
 ### 1. Что это за проблема
 
@@ -367,7 +394,7 @@ https://portswigger.net/web-security/cross-site-scripting/contexts/lab-javascrip
 
 ### 6. Takeaways (Выводы)
 
-## Lab 20: Stored XSS in an onclick handler
+## Lab 20: Stored XSS into onclick event with angle brackets and double quotes HTML-encoded and single quotes and backslash escaped
 
 ### 1. Что это за проблема
 
@@ -381,7 +408,7 @@ https://portswigger.net/web-security/cross-site-scripting/contexts/lab-javascrip
 
 ### 6. Takeaways (Выводы)
 
-## Lab 21: Reflected XSS in a template literal
+## Lab 21: Reflected XSS into a template literal with angle brackets, single, double quotes, backslash and backticks Unicode-escaped
 
 ### 1. Что это за проблема
 
@@ -395,7 +422,7 @@ https://portswigger.net/web-security/cross-site-scripting/contexts/lab-javascrip
 
 ### 6. Takeaways (Выводы)
 
-## Lab 22: Reflected XSS with AngularJS sandbox restrictions
+## Lab 22: Exploiting cross-site scripting to steal cookies
 
 ### 1. Что это за проблема
 
@@ -409,7 +436,7 @@ https://portswigger.net/web-security/cross-site-scripting/contexts/lab-javascrip
 
 ### 6. Takeaways (Выводы)
 
-## Lab 23: Reflected XSS with AngularJS and CSP
+## Lab 23: Exploiting cross-site scripting to capture passwords
 
 ### 1. Что это за проблема
 
@@ -423,7 +450,7 @@ https://portswigger.net/web-security/cross-site-scripting/contexts/lab-javascrip
 
 ### 6. Takeaways (Выводы)
 
-## Lab 24: Reflected XSS with restricted event handlers
+## Lab 24: Exploiting XSS to bypass CSRF defenses
 
 ### 1. Что это за проблема
 
@@ -437,7 +464,7 @@ https://portswigger.net/web-security/cross-site-scripting/contexts/lab-javascrip
 
 ### 6. Takeaways (Выводы)
 
-## Lab 25: Reflected XSS in a JavaScript URL
+## Lab 25: Reflected XSS with AngularJS sandbox escape without strings
 
 ### 1. Что это за проблема
 
@@ -451,7 +478,7 @@ https://portswigger.net/web-security/cross-site-scripting/contexts/lab-javascrip
 
 ### 6. Takeaways (Выводы)
 
-## Lab 26: XSS and cookie confidentiality
+## Lab 26: Reflected XSS with AngularJS sandbox escape and CSP
 
 ### 1. Что это за проблема
 
@@ -465,7 +492,7 @@ https://portswigger.net/web-security/cross-site-scripting/contexts/lab-javascrip
 
 ### 6. Takeaways (Выводы)
 
-## Lab 27: XSS and password confidentiality
+## Lab 27: Reflected XSS with event handlers and href attributes blocked
 
 ### 1. Что это за проблема
 
@@ -479,7 +506,7 @@ https://portswigger.net/web-security/cross-site-scripting/contexts/lab-javascrip
 
 ### 6. Takeaways (Выводы)
 
-## Lab 28: XSS and CSRF protection
+## Lab 28: Reflected XSS in a JavaScript URL with some characters blocked
 
 ### 1. Что это за проблема
 
@@ -493,7 +520,7 @@ https://portswigger.net/web-security/cross-site-scripting/contexts/lab-javascrip
 
 ### 6. Takeaways (Выводы)
 
-## Lab 29: Reflected XSS with CSP and dangling markup
+## Lab 29: Reflected XSS protected by very strict CSP, with dangling markup attack
 
 ### 1. Что это за проблема
 
@@ -507,7 +534,7 @@ https://portswigger.net/web-security/cross-site-scripting/contexts/lab-javascrip
 
 ### 6. Takeaways (Выводы)
 
-## Lab 30: Reflected XSS and CSP policy configuration
+## Lab 30: Reflected XSS protected by CSP, with CSP bypass
 
 ### 1. Что это за проблема
 
