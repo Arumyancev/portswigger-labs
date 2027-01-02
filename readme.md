@@ -58,3 +58,7 @@
    - [Lab 28. Reflected XSS in a JavaScript URL with some characters blocked](./03-сross-site%20scripting.md#lab-28-reflected-xss-in-a-javascript-url-with-some-characters-blocked)
    - [Lab 29. Reflected XSS protected by very strict CSP, with dangling markup attack](./03-сross-site%20scripting.md#lab-29-reflected-xss-protected-by-very-strict-csp-with-dangling-markup-attack)
    - [Lab 30. Reflected XSS protected by CSP, with CSP bypass](./03-сross-site%20scripting.md#lab-30-reflected-xss-protected-by-csp-with-csp-bypass)
+4. [Cross-origin resource sharing (CORS)](./04-cors.md)
+   - [Lab 1. CORS vulnerability with basic origin reflection](./04-cors.md#lab-1-cors-vulnerability-with-basic-origin-reflection)
+   - [Lab 2. CORS vulnerability with trusted null origin](./04-cors.md#lab-2-cors-vulnerability-with-trusted-null-origin)
+   - [Lab 3. CORS vulnerability with trusted insecure protocols](./04-cors.md#lab-3-cors-vulnerability-with-trusted-insecure-protocols)
